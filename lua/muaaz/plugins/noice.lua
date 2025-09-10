@@ -12,7 +12,8 @@ return {
 			"rcarriga/nvim-notify",
 			config = function()
 				require("notify").setup({
-					timeout = 100, -- notification disappears after 1 seconds
+					timeout = 1000, -- notification disappears after 1 seconds
+					background = "#000000",
 				})
 				vim.notify = require("notify")
 			end,
