@@ -13,7 +13,7 @@ return {
 			config = function()
 				require("notify").setup({
 					timeout = 1000, -- notification disappears after 1 seconds
-					background = "#000000",
+					background_colour = "#000000",
 				})
 				vim.notify = require("notify")
 			end,
