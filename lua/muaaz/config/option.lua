@@ -54,3 +54,5 @@ opt.fillchars:append({ eob = " " })
 -- opt.winborder = "rounded"
 
 opt.fileformat = "unix"
+
+opt.shell = "C:\\Windows\\System32\\cmd.exe"
