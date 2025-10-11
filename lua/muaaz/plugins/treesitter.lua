@@ -5,6 +5,11 @@ return {
 	lazy = false,
 	dependencies = {
 		"windwp/nvim-ts-autotag",
+		{
+			"nvim-treesitter/nvim-treesitter-textobjects",
+			after = "nvim-treesitter",
+			requires = "nvim-treesitter/nvim-treesitter",
+		},
 	},
 	build = ":TSUpdate",
 	config = function()

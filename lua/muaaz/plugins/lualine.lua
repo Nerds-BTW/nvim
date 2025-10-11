@@ -78,6 +78,35 @@ return {
 				},
 				lualine_x = {
 					{
+						require("noice").api.statusline.mode.get,
+						cond = require("noice").api.statusline.mode.has,
+						color = { fg = colors.orange },
+					},
+					{
+						lazy_status.updates,
+						cond = lazy_status.has_updates,
+						color = { fg = colors.orange },
+					},
+					{
+						function()
+							return " "
+						end,
+						color = function()
+							local status = require("sidekick.status").get()
+							if not status then
+								return { fg = colors.gray, bg = colors.bg }
+							end
+							local fg = status.kind == "Error" and colors.red
+								or status.busy and colors.yellow
+								or colors.green
+							return { fg = fg, bg = colors.bg }
+						end,
+						cond = function()
+							local status = require("sidekick.status")
+							return status.get() ~= nil
+						end,
+					},
+					{
 						lazy_status.updates,
 						cond = lazy_status.has_updates,
 						color = { fg = colors.orange },

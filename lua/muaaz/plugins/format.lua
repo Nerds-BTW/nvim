@@ -7,12 +7,12 @@ return {
 
 		conform.setup({
 			formatters_by_ft = {
-				-- javascript = { "prettier" },
-				-- typescript = { "prettier" },
-				-- javascriptreact = { "eslint" },
-				-- typescriptreact = { "eslint" },
-				-- css = { "prettier" },
-				-- html = { "prettier" },
+				javascript = { "prettier" },
+				typescript = { "prettier" },
+				javascriptreact = { "prettier" },
+				typescriptreact = { "prettier" },
+				css = { "prettier" },
+				html = { "prettier" },
 				json = { "prettier" },
 				php = { "php-cs-fixer" },
 				blade = { "blade-formatter" },
