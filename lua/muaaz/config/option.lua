@@ -55,4 +55,4 @@ opt.fillchars:append({ eob = " " })
 
 opt.fileformat = "unix"
 
-opt.shell = "C:\\Windows\\System32\\cmd.exe"
+opt.shell = "/usr/bin/zsh"
