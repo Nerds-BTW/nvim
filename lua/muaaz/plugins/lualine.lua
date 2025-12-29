@@ -5,64 +5,13 @@ return {
 		local lualine = require("lualine")
 		local lazy_status = require("lazy.status")
 
-		-- One Dark Pro inspired palette
-		local colors = {
-			bg = "#1e222a",
-			fg = "#abb2bf",
-			gray = "#5c6370",
-			blue = "#61afef",
-			green = "#98c379",
-			cyan = "#56b6c2",
-			red = "#e06c75",
-			orange = "#d19a66",
-			yellow = "#e5c07b",
-			purple = "#c678dd",
-			inactive_bg = "#2c323c",
-		}
-
-		-- Stylish One Dark theme for lualine
-		local onedark_theme = {
-			normal = {
-				a = { bg = colors.blue, fg = colors.bg, gui = "bold" },
-				b = { bg = colors.bg, fg = colors.blue },
-				c = { bg = colors.bg, fg = colors.fg },
-			},
-			insert = {
-				a = { bg = colors.green, fg = colors.bg, gui = "bold" },
-				b = { bg = colors.bg, fg = colors.green },
-				c = { bg = colors.bg, fg = colors.fg },
-			},
-			visual = {
-				a = { bg = colors.purple, fg = colors.bg, gui = "bold" },
-				b = { bg = colors.bg, fg = colors.purple },
-				c = { bg = colors.bg, fg = colors.fg },
-			},
-			replace = {
-				a = { bg = colors.red, fg = colors.bg, gui = "bold" },
-				b = { bg = colors.bg, fg = colors.red },
-				c = { bg = colors.bg, fg = colors.fg },
-			},
-			command = {
-				a = { bg = colors.orange, fg = colors.bg, gui = "bold" },
-				b = { bg = colors.bg, fg = colors.orange },
-				c = { bg = colors.bg, fg = colors.fg },
-			},
-			inactive = {
-				a = { bg = colors.inactive_bg, fg = colors.gray, gui = "bold" },
-				b = { bg = colors.inactive_bg, fg = colors.gray },
-				c = { bg = colors.inactive_bg, fg = colors.gray },
-			},
-		}
-
 		lualine.setup({
 			options = {
-				theme = onedark_theme,
+				theme = "catppuccin",
 				icons_enabled = true,
-				-- curved and modern separators
 				section_separators = { left = "", right = "" },
 				component_separators = { left = "", right = "" },
 				globalstatus = true,
-				-- disabled_filetypes = { "dashboard", "alpha" },
 			},
 			sections = {
 				lualine_a = {
@@ -80,12 +29,13 @@ return {
 					{
 						require("noice").api.statusline.mode.get,
 						cond = require("noice").api.statusline.mode.has,
-						color = { fg = colors.orange },
+						color = { fg = "#f5a97f" }, -- catppuccin peach
 					},
 					{
 						lazy_status.updates,
 						cond = lazy_status.has_updates,
-						color = { fg = colors.orange },
+						color = { fg = "#f5a97f" },
+						icon = "󰚰",
 					},
 					{
 						function()
@@ -94,23 +44,15 @@ return {
 						color = function()
 							local status = require("sidekick.status").get()
 							if not status then
-								return { fg = colors.gray, bg = colors.bg }
+								return { fg = "#6e738d" }
 							end
-							local fg = status.kind == "Error" and colors.red
-								or status.busy and colors.yellow
-								or colors.green
-							return { fg = fg, bg = colors.bg }
+							local fg = status.kind == "Error" and "#ed8796" or status.busy and "#f5a97f" or "#a6da95"
+							return { fg = fg }
 						end,
 						cond = function()
 							local status = require("sidekick.status")
 							return status.get() ~= nil
 						end,
-					},
-					{
-						lazy_status.updates,
-						cond = lazy_status.has_updates,
-						color = { fg = colors.orange },
-						icon = "󰚰",
 					},
 					"encoding",
 					"filetype",

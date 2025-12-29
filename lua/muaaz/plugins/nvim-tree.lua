@@ -21,8 +21,9 @@ return {
 			view = {
 				-- width = 35,
 				relativenumber = true,
+				-- side = "right",
 				float = {
-					enable = true,
+					enable = true, -- Set to true for floating window
 					quit_on_focus_loss = true,
 					open_win_config = function()
 						local screen_w = vim.opt.columns:get()
@@ -43,9 +44,10 @@ return {
 						}
 					end,
 				},
-				width = function()
-					return math.floor(vim.opt.columns:get() * WIDTH_RATIO)
-				end,
+				-- Uncomment below for dynamic width (used with floating mode)
+				-- width = function()
+				-- 	return math.floor(vim.opt.columns:get() * WIDTH_RATIO)
+				-- end,
 			},
 			-- change folder arrow icons
 			renderer = {
