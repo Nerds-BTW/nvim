@@ -2,16 +2,12 @@ return {
 	"nvim-treesitter/nvim-treesitter",
 	event = { "BufReadPre", "BufNewFile" },
 	branch = "master",
-	lazy = false,
+	build = ":TSUpdate",
 	dependencies = {
 		"windwp/nvim-ts-autotag",
-		{
-			"nvim-treesitter/nvim-treesitter-textobjects",
-			after = "nvim-treesitter",
-			requires = "nvim-treesitter/nvim-treesitter",
-		},
+		"nvim-treesitter/nvim-treesitter-textobjects",
+		"nvim-treesitter/nvim-treesitter-context",
 	},
-	build = ":TSUpdate",
 	config = function()
 		require("nvim-treesitter.install").compilers = { "gcc" }
 
@@ -41,6 +37,15 @@ return {
 			autotag = {
 				enable = true,
 			},
+		})
+
+		require("treesitter-context").setup({
+			enable = true,
+			max_lines = 5,
+			trim_scope = "outer",
+			mode = "cursor",
+			separator = nil,
+			zindex = 20,
 		})
 	end,
 }
