@@ -27,6 +27,10 @@ return {
 				"css",
 				"php",
 				"toml",
+				"go",
+				"gomod",
+				"gowork",
+				"gosum",
 			},
 			highlight = {
 				enable = true,
