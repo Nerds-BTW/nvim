@@ -20,7 +20,7 @@ opt.breakindent = true
 opt.swapfile = false
 opt.backup = false
 
-vim.opt.undodir = "D:/.vim/undodir"
+vim.opt.undodir = "/home/maaza/.vim/undodir"
 vim.opt.undofile = true
 
 -- backspace

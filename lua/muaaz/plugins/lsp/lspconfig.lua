@@ -4,8 +4,8 @@ return {
 	dependencies = {
 		"hrsh7th/cmp-nvim-lsp",
 		{ "antosha417/nvim-lsp-file-operations", config = true },
-		{ "folke/neodev.nvim", opts = {} },
-		{ "j-hui/fidget.nvim", opts = {} },
+		-- { "folke/neodev.nvim", opts = {} },
+		-- { "j-hui/fidget.nvim", opts = {} },
 	},
 	config = function()
 		-- import cmp-nvim-lsp plugin
@@ -101,7 +101,7 @@ return {
 
 		vim.diagnostic.config({
 			severity_sort = true,
-			update_in_insert = true,
+			update_in_insert = false,
 			float = {
 				border = "rounded",
 				source = "always",
@@ -164,6 +164,20 @@ return {
 				},
 			},
 		})
+
+		local servers = {
+			"lua_ls",
+			"pyright",
+			"ts_ls",
+			"html",
+			"cssls",
+			"tailwindcss",
+			"eslint",
+			"intelephense",
+			"gopls",
+		}
+
+		vim.lsp.enable(servers)
 
 		-- === Enable GitHub Copilot LSP ===
 		pcall(function()
