@@ -178,10 +178,5 @@ return {
 		}
 
 		vim.lsp.enable(servers)
-
-		-- === Enable GitHub Copilot LSP ===
-		pcall(function()
-			vim.lsp.enable("copilot")
-		end)
 	end,
 }

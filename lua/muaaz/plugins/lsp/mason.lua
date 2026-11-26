@@ -20,6 +20,9 @@ return {
 		})
 
 		mason_lspconfig.setup({
+			-- Servers are enabled explicitly in lspconfig.lua. Without this,
+			-- Mason also enables every installed server (including unrelated ones).
+			automatic_enable = false,
 			ensure_installed = {
 				"ts_ls",
 				"html",

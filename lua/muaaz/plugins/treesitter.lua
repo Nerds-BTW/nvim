@@ -1,7 +1,9 @@
 return {
 	"nvim-treesitter/nvim-treesitter",
-	event = { "BufReadPre", "BufNewFile" },
-	branch = "master",
+	-- The current nvim-treesitter rewrite must be available during startup.
+	-- It replaces the old `nvim-treesitter.configs` module.
+	branch = "main",
+	lazy = false,
 	build = ":TSUpdate",
 	dependencies = {
 		"windwp/nvim-ts-autotag",
@@ -9,39 +11,39 @@ return {
 		"nvim-treesitter/nvim-treesitter-context",
 	},
 	config = function()
-		require("nvim-treesitter.install").compilers = { "gcc" }
+		local languages = {
+			"c",
+			"vim",
+			"vimdoc",
+			"bash",
+			"regex",
+			"cpp",
+			"lua",
+			"html",
+			"javascript",
+			"python",
+			"blade",
+			"css",
+			"php",
+			"toml",
+			"go",
+			"gomod",
+			"gowork",
+			"gosum",
+		}
 
-		require("nvim-treesitter.configs").setup({
-			ensure_installed = {
-				"c",
-				"vim",
-				"vimdoc",
-				"bash",
-				"regex",
-				"cpp",
-				"lua",
-				"html",
-				"javascript",
-				"python",
-				"blade",
-				"css",
-				"php",
-				"toml",
-				"go",
-				"gomod",
-				"gowork",
-				"gosum",
-			},
-			highlight = {
-				enable = true,
-			},
-			indent = {
-				enable = true,
-			},
-			autotag = {
-				enable = true,
-			},
+		require("nvim-treesitter").setup({})
+		require("nvim-treesitter").install(languages)
+
+		vim.api.nvim_create_autocmd("FileType", {
+			pattern = languages,
+			callback = function(args)
+				pcall(vim.treesitter.start, args.buf)
+				vim.bo[args.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+			end,
 		})
+
+		require("nvim-ts-autotag").setup()
 
 		require("treesitter-context").setup({
 			enable = true,

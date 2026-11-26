@@ -4,10 +4,11 @@ return {
 	config = function()
 		local lualine = require("lualine")
 		local lazy_status = require("lazy.status")
+		local C = require("catppuccin.palettes").get_palette()
 
 		lualine.setup({
 			options = {
-				-- theme = "catppuccin",
+				theme = "catppuccin-nvim",
 				icons_enabled = true,
 				section_separators = { left = "", right = "" },
 				component_separators = { left = "", right = "" },
@@ -29,12 +30,12 @@ return {
 					{
 						require("noice").api.statusline.mode.get,
 						cond = require("noice").api.statusline.mode.has,
-						color = { fg = "#f5a97f" }, -- catppuccin peach
+						color = { fg = C.peach },
 					},
 					{
 						lazy_status.updates,
 						cond = lazy_status.has_updates,
-						color = { fg = "#f5a97f" },
+						color = { fg = C.peach },
 						icon = "󰚰",
 					},
 					{
@@ -44,9 +45,9 @@ return {
 						color = function()
 							local status = require("sidekick.status").get()
 							if not status then
-								return { fg = "#6e738d" }
+								return { fg = C.overlay0 }
 							end
-							local fg = status.kind == "Error" and "#ed8796" or status.busy and "#f5a97f" or "#a6da95"
+							local fg = status.kind == "Error" and C.red or status.busy and C.peach or C.green
 							return { fg = fg }
 						end,
 						cond = function()
