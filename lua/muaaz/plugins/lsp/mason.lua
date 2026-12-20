@@ -1,5 +1,7 @@
 return {
 	"williamboman/mason.nvim",
+	-- Nothing here is needed until you open the Mason UI or install tools.
+	cmd = { "Mason", "MasonInstall", "MasonLog", "MasonToolsInstall", "MasonToolsUpdate" },
 	dependencies = {
 		"williamboman/mason-lspconfig.nvim",
 		"WhoIsSethDaniel/mason-tool-installer.nvim",
@@ -39,6 +41,9 @@ return {
 		})
 
 		mason_tool_installer.setup({
+			-- Don't re-check/install every tool on every launch. Use
+			-- `:MasonToolsInstall` when you actually want to update them.
+			run_on_start = false,
 			ensure_installed = {
 				"prettier",
 				"stylua",

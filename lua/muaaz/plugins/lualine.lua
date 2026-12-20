@@ -38,23 +38,6 @@ return {
 						color = { fg = C.peach },
 						icon = "󰚰",
 					},
-					{
-						function()
-							return " "
-						end,
-						color = function()
-							local status = require("sidekick.status").get()
-							if not status then
-								return { fg = C.overlay0 }
-							end
-							local fg = status.kind == "Error" and C.red or status.busy and C.peach or C.green
-							return { fg = fg }
-						end,
-						cond = function()
-							local status = require("sidekick.status")
-							return status.get() ~= nil
-						end,
-					},
 					"encoding",
 					"filetype",
 				},

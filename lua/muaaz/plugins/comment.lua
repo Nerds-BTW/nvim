@@ -1,6 +1,10 @@
 return {
 	"folke/todo-comments.nvim",
-	event = "VimEnter",
+	-- Highlighting can wait until after the UI is up; the commands/keys below
+	-- let us load it on demand as well.
+	event = "VeryLazy",
+	cmd = { "TodoTelescope", "TodoQuickFix", "TodoLocList", "TodoTrouble" },
+	keys = { "]t", "[t" },
 	dependencies = { "nvim-lua/plenary.nvim" },
 	config = function()
 		local todo_comments = require("todo-comments")

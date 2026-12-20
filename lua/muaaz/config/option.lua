@@ -1,5 +1,21 @@
 vim.g.have_nerd_font = true
 
+-- Mason installs LSP servers into its own bin directory, and mason.nvim normally
+-- adds that directory to PATH when it is set up. But mason.nvim is lazy-loaded
+-- here (it only loads on :Mason commands), so that never happens before
+-- nvim-lspconfig tries to start servers. Add it up front so servers installed by
+-- Mason (pyright, lua_ls, ts_ls, ...) can be found.
+local mason_bin = vim.fn.stdpath("data") .. "/mason/bin"
+if vim.fn.isdirectory(mason_bin) == 1 and not vim.env.PATH:find(mason_bin, 1, true) then
+	vim.env.PATH = mason_bin .. ":" .. vim.env.PATH
+end
+
+-- Don't load the optional Python/Perl/Ruby remote-plugin providers. They add
+-- startup work and this config doesn't use them. Remove a line to re-enable.
+vim.g.loaded_python3_provider = 0
+vim.g.loaded_perl_provider = 0
+vim.g.loaded_ruby_provider = 0
+
 local opt = vim.opt
 
 opt.clipboard = "unnamedplus"
@@ -42,9 +58,9 @@ opt.mouse = "a"
 opt.ignorecase = true -- ignore case when searching
 opt.smartcase = true -- if you include mixed case in your search, assumes you want case-sensitive
 
-opt.timeoutlen = 1000
+opt.timeoutlen = 300
 
-opt.updatetime = 100
+opt.updatetime = 300
 
 opt.scrolloff = 5
 opt.hlsearch = false

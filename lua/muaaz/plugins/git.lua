@@ -12,6 +12,14 @@ return {
 			},
 
 			on_attach = function(bufnr)
+				-- Gitsigns computes diffs for the whole buffer. Skip it on very
+				-- large files; return false prevents the attach.
+				local name = vim.api.nvim_buf_get_name(bufnr)
+				local stat = name ~= "" and vim.uv.fs_stat(name) or nil
+				if stat and stat.size > 1024 * 1024 then
+					return false
+				end
+
 				local gs = package.loaded.gitsigns
 
 				local function map(mode, l, r, desc)
@@ -56,6 +64,15 @@ return {
 	},
 	{
 		"NeogitOrg/neogit",
+		cmd = "Neogit",
+		keys = {
+			"<leader>ng",
+			"<leader>nc",
+			"<leader>nb",
+			"<leader>nP",
+			"<leader>np",
+			"<leader>nd",
+		},
 		dependencies = {
 			"nvim-lua/plenary.nvim", -- required
 			"sindrets/diffview.nvim", -- optional - Diff integration

@@ -36,15 +36,8 @@ return {
 		},
 		indent = {
 			enabled = true,
-			animate = {
-				enabled = vim.fn.has("nvim-0.10") == 1,
-				style = "out",
-				easing = "linear",
-				duration = {
-					step = 10, -- ms per step
-					total = 200, -- maximum duration
-				},
-			},
+			-- Animation forces extra redraws on every indent change.
+			animate = { enabled = false },
 		},
 		input = { enabled = false },
 		picker = { enabled = false },
@@ -52,7 +45,10 @@ return {
 		scroll = { enabled = false },
 		explorer = { enabled = false },
 		quickfile = { enabled = true },
-		statuscolumn = { enabled = true },
+		-- A Lua statuscolumn is recomputed for every visible line on each
+		-- redraw. Native number/relativenumber (set in option.lua) is faster.
+		statuscolumn = { enabled = false },
+		-- Used by the ]] / [[ reference jumps below.
 		words = { enabled = true },
 		styles = {
 			notification = {

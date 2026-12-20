@@ -1,6 +1,24 @@
 return {
 	"nvim-telescope/telescope.nvim",
-	event = "VimEnter",
+	-- Telescope is only needed once you actually search.
+	cmd = "Telescope",
+	keys = {
+		"<leader>hf",
+		"<leader>hs",
+		"<leader>hg",
+		"<leader>hb",
+		"<leader>hk",
+		"<leader>hq",
+		"<leader>hws",
+		"<leader>hWs",
+		"<leader>vh",
+		"<leader>ho",
+		"<leader>h.",
+		"<leader>ht",
+		"<leader>/",
+		"<leader>h/",
+		"<leader>hn",
+	},
 	-- branch = "0.1.x",
 	dependencies = {
 		"nvim-lua/plenary.nvim",

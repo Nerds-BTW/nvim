@@ -1,7 +1,6 @@
 return {
 	"hrsh7th/nvim-cmp",
-	lazy = false,
-	event = { "BufReadPre", "BufNewFile" },
+	event = { "InsertEnter" },
 	dependencies = {
 		"hrsh7th/cmp-nvim-lsp",
 		"hrsh7th/cmp-buffer", -- source for text in buffer
@@ -69,14 +68,19 @@ return {
 			}),
 			-- sources for autocompletion
 			sources = cmp.config.sources({
-				{
-					name = "lazydev",
-					-- set group index to 0 to skip loading LuaLS completions as lazydev recommends it
-					group_index = 0,
-				},
 				{ name = "nvim_lsp" },
 				{ name = "luasnip" }, -- snippets
-				{ name = "buffer" }, -- text within current buffer
+				-- Require 3 characters and cap results: the buffer source scans
+				-- the whole buffer and can lag on large files. Restrict it to the
+				-- current buffer instead of every loaded buffer.
+				{
+					name = "buffer",
+					keyword_length = 3,
+					max_item_count = 20,
+					get_bufnrs = function()
+						return { vim.api.nvim_get_current_buf() }
+					end,
+				},
 				{ name = "path" }, -- file system paths
 			}),
 

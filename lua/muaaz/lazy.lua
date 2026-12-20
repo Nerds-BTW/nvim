@@ -22,7 +22,9 @@ require("lazy").setup({
 	},
 	change_detection = { notify = false },
 	checker = {
-		enabled = true,
+		-- Don't git-fetch every plugin in the background on startup. Run
+		-- `:Lazy check` manually when you want to look for updates.
+		enabled = false,
 		notify = false,
 	},
 })

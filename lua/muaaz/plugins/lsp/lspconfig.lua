@@ -80,7 +80,9 @@ return {
 						callback = vim.lsp.buf.document_highlight,
 					})
 
-					vim.api.nvim_create_autocmd({ "CursorMoved", "CursorMovedI" }, {
+					-- Only clear on normal-mode movement. Clearing on every
+					-- insert-mode cursor move adds work to every keystroke.
+					vim.api.nvim_create_autocmd("CursorMoved", {
 						buffer = event.buf,
 						group = highlight_augroup,
 						callback = vim.lsp.buf.clear_references,
@@ -139,7 +141,7 @@ return {
 		})
 
 		vim.lsp.config("eslint", {
-			filetypes = { "html", "typescriptreact", "javascriptreact", "css" },
+			filetypes = { "javascript", "javascriptreact", "typescript", "typescriptreact", "html", "css" },
 		})
 
 		vim.lsp.config("intelephense", {

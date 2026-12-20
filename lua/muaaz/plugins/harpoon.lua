@@ -2,6 +2,17 @@ return {
 	"ThePrimeagen/harpoon",
 	branch = "harpoon2",
 	dependencies = { "nvim-lua/plenary.nvim" },
+	-- harpoon is one of the heavier plugins on startup; load it on first use.
+	keys = {
+		"<leader>a",
+		"<leader>hc",
+		"<leader>e",
+		"<leader>j",
+		"<leader>k",
+		"<leader>l",
+		"<leader>;",
+		"<C-e>",
+	},
 	config = function()
 		local harpoon = require("harpoon")
 

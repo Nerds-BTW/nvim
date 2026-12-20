@@ -2,6 +2,19 @@ return {
 	-- to see keybinds type :h nvim-tree-mappings-default
 	"nvim-tree/nvim-tree.lua",
 	dependencies = "nvim-tree/nvim-web-devicons",
+	lazy = false,
+	cmd = {
+		"NvimTreeToggle",
+		"NvimTreeFindFileToggle",
+		"NvimTreeCollapse",
+		"NvimTreeRefresh",
+	},
+	keys = {
+		"<leader>oe",
+		"<leader>of",
+		"<leader>oc",
+		"<leader>or",
+	},
 	config = function()
 		local nvimtree = require("nvim-tree")
 

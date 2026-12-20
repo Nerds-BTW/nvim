@@ -11,12 +11,10 @@ return {
 		-- configure autopairs
 		autopairs.setup({
 			disable_filetype = { "TelescopePrompt", "vim" },
-			check_ts = true, -- enable treesitter
-			ts_config = {
-				lua = { "string" }, -- don't add pairs in lua string treesitter nodes
-				javascript = { "template_string" }, -- don't add pairs in javscript template_string treesitter nodes
-				java = false, -- don't check treesitter on java
-			},
+			-- Treesitter-aware pairing runs a syntax check on every inserted
+			-- character. Disable it for snappier typing (it can be re-enabled
+			-- per-filetype via `ts_config` if you rely on smart string pairs).
+			check_ts = false,
 		})
 
 		-- import nvim-autopairs completion functionality

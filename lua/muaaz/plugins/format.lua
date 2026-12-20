@@ -20,11 +20,18 @@ return {
 				lua = { "stylua" },
 				python = { "isort", "black" },
 			},
-			format_on_save = {
-				lsp_fallback = true,
-				async = false,
-				timeout_ms = 3000,
-			},
+			-- Format after saving so the UI never blocks. conform only allows
+			-- async formatting through format_after_save (format_on_save is
+			-- always synchronous). Skip huge files to keep saves instant.
+			format_after_save = function(bufnr)
+				if vim.api.nvim_buf_line_count(bufnr) > 5000 then
+					return nil
+				end
+				return {
+					lsp_fallback = true,
+					timeout_ms = 1000,
+				}
+			end,
 			formatters = {
 				["php-cs-fixer"] = {
 					command = "php-cs-fixer",
